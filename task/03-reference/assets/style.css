@@ -1,0 +1,508 @@
+/* 垣川市轨道交通线路图 · 页面样式
+ * 深色底（深海军蓝），线路青 / 琥珀 / 珊瑚三色，站点四档紫色由浅到亮。
+ * 字体走系统字体栈，不引外网字体。
+ */
+
+:root {
+  color-scheme: dark;
+  --bg: #08111f;
+  --card: #0d1b2e;
+  --card-hi: #13263f;
+  --edge: #1d3150;
+  --edge-hi: #2b4469;
+  --grid: #16263d;
+  --text: #e7eef9;
+  --muted: #8ea2bf;
+  --dim: #6b7f9e;
+  --l1: #35d0e6;
+  --l2: #f7b733;
+  --l3: #ff6b5e;
+  --tier-1: #7a6ae0;
+  --tier-2: #9d8cf5;
+  --tier-3: #c5b8fc;
+  --tier-4: #f4f0ff;
+  --unlit: #16263c;
+  --unlit-edge: #52657f;
+  --font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+          "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 页头 ---------- */
+
+.top {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 10px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.top-tags {
+  margin-left: 12px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.top-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* ---------- 版式：线路图在左，读数面板在右 ---------- */
+
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 25vw, 360px);
+  gap: 16px;
+}
+
+.map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.map-card {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 380px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 线路图内的 SVG 节点 ---------- */
+
+.grid-line {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.line {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-hidden { display: none; }
+
+.train { pointer-events: none; }
+
+.train-body {
+  fill: #f4f7fb;
+  stroke-width: 2;
+}
+
+.stop-glow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.stop-ring {
+  fill: none;
+  stroke: #dfe7f5;
+  stroke-width: 1.6;
+}
+
+.stop-dot {
+  fill: var(--unlit);
+  stroke: var(--unlit-edge);
+  stroke-width: 1.5;
+}
+
+.stop-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.stop-label {
+  font-size: 12px;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.stop[data-tier="1"] .stop-glow { fill: var(--tier-1); }
+.stop[data-tier="2"] .stop-glow { fill: var(--tier-2); }
+.stop[data-tier="3"] .stop-glow { fill: var(--tier-3); }
+.stop[data-tier="4"] .stop-glow { fill: var(--tier-4); }
+
+.stop.is-lit .stop-dot { stroke: var(--card); stroke-width: 2; }
+.stop.is-lit[data-tier="1"] .stop-dot { fill: var(--tier-1); }
+.stop.is-lit[data-tier="2"] .stop-dot { fill: var(--tier-2); }
+.stop.is-lit[data-tier="3"] .stop-dot { fill: var(--tier-3); }
+.stop.is-lit[data-tier="4"] .stop-dot { fill: var(--tier-4); }
+.stop.is-lit .stop-label { fill: var(--text); }
+
+/* ---------- 悬停提示框 ---------- */
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  min-width: 168px;
+  max-width: 260px;
+  padding: 8px 11px 9px;
+  background: rgba(8, 17, 31, 0.97);
+  border: 1px solid var(--edge-hi);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.tip[hidden] { display: none; }
+
+.tip-name {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tip-row b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- 播放控制 ---------- */
+
+.controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  min-width: 78px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--card-hi);
+  border: 1px solid var(--edge-hi);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-play:hover { border-color: #42608f; }
+
+.icon-play, .icon-pause { fill: currentColor; }
+.icon-pause { display: none; }
+.btn-play.is-playing .icon-play { display: none; }
+.btn-play.is-playing .icon-pause { display: inline; }
+
+.progress-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.progress-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#progress {
+  --p: 0%;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+#progress::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #8fa6cc 0, #8fa6cc var(--p), #1f3352 var(--p), #1f3352 100%);
+}
+
+#progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px #8fa6cc;
+}
+
+#progress::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1f3352;
+}
+
+#progress::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: #8fa6cc;
+}
+
+#progress::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid var(--card);
+}
+
+#progress-text {
+  flex: none;
+  min-width: 42px;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 读数面板 ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+}
+
+.panel-block {
+  padding: 10px 12px 12px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 4px;
+  background: transparent;
+  border: 1px solid #24395a;
+  border-radius: 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.filter-btn:hover { border-color: #36527c; }
+
+.filter-btn.is-active {
+  background: var(--card-hi);
+  border-color: #4f6d9c;
+  color: var(--text);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-all { background: conic-gradient(var(--l1) 0 33%, var(--l2) 0 66%, var(--l3) 0); }
+.dot-l1 { background: var(--l1); }
+.dot-l2 { background: var(--l2); }
+.dot-l3 { background: var(--l3); }
+
+.readouts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--grid);
+}
+
+.readout:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.readout dt {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.readout dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.num {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- 图例 ---------- */
+
+.legend {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.swatch-line {
+  flex: none;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.swatch-l1 { background: var(--l1); }
+.swatch-l2 { background: var(--l2); }
+.swatch-l3 { background: var(--l3); }
+
+.swatch-tier {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 3px;
+  border-radius: 50%;
+}
+
+.legend-tiers li[data-tier="1"] .swatch-tier { background: var(--tier-1); }
+.legend-tiers li[data-tier="2"] .swatch-tier { background: var(--tier-2); }
+.legend-tiers li[data-tier="3"] .swatch-tier { background: var(--tier-3); }
+.legend-tiers li[data-tier="4"] .swatch-tier { background: var(--tier-4); }
+
+.legend-name { color: var(--text); }
+
+.legend-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend-tiers {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+}
+
+.legend-foot {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+/* ---------- 时间线主时钟的载体（不可见，只用来挂主时钟动画） ---------- */
+
+#clock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

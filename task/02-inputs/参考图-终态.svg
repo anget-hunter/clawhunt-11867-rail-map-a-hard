@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 570" width="700" height="570" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">垣川市轨道交通线路图 · 终态参考图</title>
+  <desc id="svg-desc">三条线路描边完成，22 个站点全部点亮并按上车客流分四档着色，列车标记停在终点站前。</desc>
+  <style>
+    .bg { fill: #0d1b2e; }
+    .grid { stroke: #16263d; stroke-width: 1; fill: none; }
+    .line { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .stop-ring { fill: none; stroke: #dfe7f5; stroke-width: 1.6; }
+    .stop-dot { stroke: #0d1b2e; stroke-width: 2; }
+    .label { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB",sans-serif; font-size: 12px; fill: #e7eef9; paint-order: stroke; stroke: #0d1b2e; stroke-width: 3px; stroke-linejoin: round; }
+    .train-body { fill: #f4f7fb; stroke-width: 2; }
+    .legend-box { fill: #0a1524; stroke: #1d3150; stroke-width: 1; }
+    .legend-text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB",sans-serif; font-size: 11px; fill: #e7eef9; }
+    .legend-note { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB",sans-serif; font-size: 11px; fill: #8ea2bf; }
+  </style>
+  <defs>
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path class="grid" d="M40 0H0V40"/>
+    </pattern>
+  </defs>
+  <rect id="layer-grid" class="bg" x="0" y="0" width="700" height="570"/>
+  <rect id="layer-grid-lines" x="0" y="0" width="700" height="570" fill="url(#grid-pattern)"/>
+  <g id="layer-lines">
+    <path id="line-L1" class="line" d="M236 84 L470 84 L540 154 L540 360 L450 450 L170 450 L100 380 L100 174 L190 84 Z" stroke="#35d0e6"/>
+    <path id="line-L2" class="line" d="M40 310 L100 250 L210 250 L270 190 L390 190 L450 250 L540 250 L600 310 L644 310" stroke="#f7b733"/>
+    <path id="line-L3" class="line" d="M398 16 L330 84 L330 320 L370 360 L370 500 L410 540" stroke="#ff6b5e"/>
+  </g>
+  <g id="layer-trains">
+    <g id="train-L1" class="train" transform="translate(210 84) rotate(0)">
+      <rect class="train-body" x="-15" y="-6" width="30" height="12" rx="6" stroke="#35d0e6"/>
+      <rect class="train-window" x="5.5" y="-3" width="5" height="6" rx="2" fill="#35d0e6"/>
+    </g>
+    <g id="train-L2" class="train" transform="translate(618 310) rotate(0)">
+      <rect class="train-body" x="-15" y="-6" width="30" height="12" rx="6" stroke="#f7b733"/>
+      <rect class="train-window" x="5.5" y="-3" width="5" height="6" rx="2" fill="#f7b733"/>
+    </g>
+    <g id="train-L3" class="train" transform="translate(391.615 521.615) rotate(45)">
+      <rect class="train-body" x="-15" y="-6" width="30" height="12" rx="6" stroke="#ff6b5e"/>
+      <rect class="train-window" x="5.5" y="-3" width="5" height="6" rx="2" fill="#ff6b5e"/>
+    </g>
+  </g>
+  <g id="layer-stops">
+    <g id="stop-01" class="stop" data-station="垣北门" data-lines="L1" data-order="1" data-tier="2" data-boardings="67">
+      <circle id="stop-01-dot" class="stop-dot" cx="236" cy="84" r="9.82" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-02" class="stop" data-station="观星台" data-lines="L1|L3" data-order="2|2" data-tier="4" data-boardings="126">
+      <circle id="stop-02-ring" class="stop-ring" cx="330" cy="84" r="16.87"/>
+      <circle id="stop-02-dot" class="stop-dot" cx="330" cy="84" r="13.47" fill="#f4f0ff" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-03" class="stop" data-station="青槐里" data-lines="L1" data-order="3" data-tier="1" data-boardings="32">
+      <circle id="stop-03-dot" class="stop-dot" cx="424" cy="84" r="6.79" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-04" class="stop" data-station="东垣渡" data-lines="L1|L2" data-order="4|7" data-tier="4" data-boardings="111">
+      <circle id="stop-04-ring" class="stop-ring" cx="540" cy="250" r="16.04"/>
+      <circle id="stop-04-dot" class="stop-dot" cx="540" cy="250" r="12.64" fill="#f4f0ff" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-05" class="stop" data-station="栖云坡" data-lines="L1" data-order="5" data-tier="1" data-boardings="22">
+      <circle id="stop-05-dot" class="stop-dot" cx="495" cy="405" r="5.63" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-06" class="stop" data-station="南薰门" data-lines="L1|L3" data-order="6|6" data-tier="4" data-boardings="106">
+      <circle id="stop-06-ring" class="stop-ring" cx="370" cy="450" r="15.75"/>
+      <circle id="stop-06-dot" class="stop-dot" cx="370" cy="450" r="12.35" fill="#f4f0ff" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-07" class="stop" data-station="柳浪堤" data-lines="L1" data-order="7" data-tier="3" data-boardings="75">
+      <circle id="stop-07-dot" class="stop-dot" cx="284" cy="450" r="10.39" fill="#c5b8fc" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-08" class="stop" data-station="芳甸口" data-lines="L1" data-order="8" data-tier="3" data-boardings="86">
+      <circle id="stop-08-dot" class="stop-dot" cx="198" cy="450" r="11.13" fill="#c5b8fc" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-09" class="stop" data-station="望川台" data-lines="L1" data-order="9" data-tier="2" data-boardings="63">
+      <circle id="stop-09-dot" class="stop-dot" cx="135" cy="415" r="9.52" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-10" class="stop" data-station="西垣门" data-lines="L1" data-order="10" data-tier="3" data-boardings="76">
+      <circle id="stop-10-dot" class="stop-dot" cx="100" cy="330" r="10.46" fill="#c5b8fc" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-11" class="stop" data-station="钟鼓巷" data-lines="L1|L2" data-order="11|2" data-tier="3" data-boardings="72">
+      <circle id="stop-11-ring" class="stop-ring" cx="100" cy="250" r="13.58"/>
+      <circle id="stop-11-dot" class="stop-dot" cx="100" cy="250" r="10.18" fill="#c5b8fc" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-12" class="stop" data-station="拱辰门" data-lines="L1" data-order="12" data-tier="1" data-boardings="24">
+      <circle id="stop-12-dot" class="stop-dot" cx="145" cy="129" r="5.88" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-13" class="stop" data-station="石桥驿" data-lines="L2" data-order="1" data-tier="1" data-boardings="29">
+      <circle id="stop-13-dot" class="stop-dot" cx="40" cy="310" r="6.46" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-14" class="stop" data-station="茶市口" data-lines="L2" data-order="3" data-tier="2" data-boardings="42">
+      <circle id="stop-14-dot" class="stop-dot" cx="170" cy="250" r="7.78" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-15" class="stop" data-station="斜街口" data-lines="L2" data-order="4" data-tier="2" data-boardings="49">
+      <circle id="stop-15-dot" class="stop-dot" cx="240" cy="220" r="8.4" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-16" class="stop" data-station="垣心台" data-lines="L2|L3" data-order="5|3" data-tier="4" data-boardings="120">
+      <circle id="stop-16-ring" class="stop-ring" cx="330" cy="190" r="16.55"/>
+      <circle id="stop-16-dot" class="stop-dot" cx="330" cy="190" r="13.15" fill="#f4f0ff" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-17" class="stop" data-station="瓷窑洼" data-lines="L2" data-order="6" data-tier="1" data-boardings="14">
+      <circle id="stop-17-dot" class="stop-dot" cx="420" cy="220" r="4.49" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-18" class="stop" data-station="青榆驿" data-lines="L2" data-order="8" data-tier="3" data-boardings="70">
+      <circle id="stop-18-dot" class="stop-dot" cx="644" cy="310" r="10.04" fill="#c5b8fc" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-19" class="stop" data-station="北岭台" data-lines="L3" data-order="1" data-tier="2" data-boardings="64">
+      <circle id="stop-19-dot" class="stop-dot" cx="398" cy="16" r="9.6" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-20" class="stop" data-station="槐荫里" data-lines="L3" data-order="4" data-tier="1" data-boardings="38">
+      <circle id="stop-20-dot" class="stop-dot" cx="330" cy="270" r="7.4" fill="#7a6ae0" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-21" class="stop" data-station="杏花坞" data-lines="L3" data-order="5" data-tier="2" data-boardings="52">
+      <circle id="stop-21-dot" class="stop-dot" cx="350" cy="340" r="8.65" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+    <g id="stop-22" class="stop" data-station="雁回渡" data-lines="L3" data-order="7" data-tier="2" data-boardings="55">
+      <circle id="stop-22-dot" class="stop-dot" cx="410" cy="540" r="8.9" fill="#9d8cf5" stroke="#0d1b2e"/>
+    </g>
+  </g>
+  <g id="layer-labels">
+    <text id="label-01" class="label" x="236" y="67.18" text-anchor="middle">垣北门</text>
+    <text id="label-02" class="label" x="313.75" y="66.75" text-anchor="end">观星台</text>
+    <text id="label-03" class="label" x="424" y="70.21" text-anchor="middle">青槐里</text>
+    <text id="label-04" class="label" x="562.84" y="254.2" text-anchor="start">东垣渡</text>
+    <text id="label-05" class="label" x="515.63" y="409.2" text-anchor="start">栖云坡</text>
+    <text id="label-06" class="label" x="354.59" y="475.41" text-anchor="end">南薰门</text>
+    <text id="label-07" class="label" x="284" y="475.39" text-anchor="middle">柳浪堤</text>
+    <text id="label-08" class="label" x="198" y="476.13" text-anchor="middle">芳甸口</text>
+    <text id="label-09" class="label" x="116.48" y="419.2" text-anchor="end">望川台</text>
+    <text id="label-10" class="label" x="117.46" y="334.2" text-anchor="start">西垣门</text>
+    <text id="label-11" class="label" x="86.22" y="235.22" text-anchor="end">钟鼓巷</text>
+    <text id="label-12" class="label" x="130.84" y="113.84" text-anchor="end">拱辰门</text>
+    <text id="label-13" class="label" x="40" y="331.46" text-anchor="middle">石桥驿</text>
+    <text id="label-14" class="label" x="170" y="235.22" text-anchor="middle">茶市口</text>
+    <text id="label-15" class="label" x="250.05" y="240.05" text-anchor="start">斜街口</text>
+    <text id="label-16" class="label" x="346.01" y="172.99" text-anchor="start">垣心台</text>
+    <text id="label-17" class="label" x="439.49" y="224.2" text-anchor="start">瓷窑洼</text>
+    <text id="label-18" class="label" x="644" y="335.04" text-anchor="middle">青榆驿</text>
+    <text id="label-19" class="label" x="414.6" y="20.2" text-anchor="start">北岭台</text>
+    <text id="label-20" class="label" x="315.6" y="274.2" text-anchor="end">槐荫里</text>
+    <text id="label-21" class="label" x="326.35" y="344.2" text-anchor="end">杏花坞</text>
+    <text id="label-22" class="label" x="425.9" y="544.2" text-anchor="start">雁回渡</text>
+  </g>
+  <g id="layer-legend" transform="translate(542 12)">
+    <rect class="legend-box" x="0" y="0" width="150" height="94" rx="6"/>
+    <text class="legend-note" x="10" y="17">上车客流分档（千人次/日）</text>
+    <circle cx="16" cy="34" r="5" fill="#7a6ae0"/>
+    <text class="legend-text" x="28" y="38">一档</text>
+    <text class="legend-note" x="140" y="38" text-anchor="end">低于 40</text>
+    <circle cx="16" cy="51" r="5" fill="#9d8cf5"/>
+    <text class="legend-text" x="28" y="55">二档</text>
+    <text class="legend-note" x="140" y="55" text-anchor="end">40–69</text>
+    <circle cx="16" cy="68" r="5" fill="#c5b8fc"/>
+    <text class="legend-text" x="28" y="72">三档</text>
+    <text class="legend-note" x="140" y="72" text-anchor="end">70–99</text>
+    <circle cx="16" cy="85" r="5" fill="#f4f0ff"/>
+    <text class="legend-text" x="28" y="89">四档</text>
+    <text class="legend-note" x="140" y="89" text-anchor="end">100 及以上</text>
+  </g>
+</svg>

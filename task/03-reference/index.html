@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>垣川市轨道交通线路图 · 地图可视化 · Visual Coding SVG 与动画 · 困难</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>垣川市轨道交通线路图<span class="top-tags">地图可视化 · Visual Coding SVG 与动画 · 困难</span></h1>
+  <p class="top-sub">3 条线路 · 22 个站点 · 线路沿路径描边生长，站点按上车客流分四档依次点亮</p>
+</header>
+
+<main class="stage">
+  <section class="map-col" aria-label="线路图">
+    <div class="map-card">
+      <svg id="map" viewBox="0 0 700 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="垣川市轨道交通线路图">
+        <defs>
+          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path class="grid-line" d="M40 0H0V40"/>
+          </pattern>
+        </defs>
+        <rect id="layer-grid" x="-1400" y="-1400" width="3500" height="3370" fill="url(#grid-pattern)"/>
+        <g id="layer-lines"></g>
+        <g id="layer-trains"></g>
+        <g id="layer-stops"></g>
+      </svg>
+      <div id="tip" class="tip" role="tooltip" hidden></div>
+    </div>
+    <div class="controls">
+      <button id="play" type="button" class="btn-play" aria-label="播放">
+        <svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+          <path class="icon-play" d="M2.5 1.2 L10.5 6 L2.5 10.8 Z"/>
+          <path class="icon-pause" d="M2.5 1.5 H5 V10.5 H2.5 Z M7 1.5 H9.5 V10.5 H7 Z"/>
+        </svg>
+        <span id="play-text">播放</span>
+      </button>
+      <label class="progress-wrap" for="progress">
+        <span class="progress-label">生长进度</span>
+        <input id="progress" type="range" min="0" max="1000" step="1" value="0" aria-label="生长进度">
+      </label>
+      <output id="progress-text" for="progress">0%</output>
+    </div>
+  </section>
+
+  <aside id="panel" class="panel" aria-label="读数面板">
+    <section class="panel-block">
+      <h2 class="panel-title">线路筛选</h2>
+      <div class="filters" role="group" aria-label="线路筛选">
+        <button type="button" class="filter-btn is-active" data-filter="ALL" aria-pressed="true"><i class="dot dot-all"></i>全部</button>
+        <button type="button" class="filter-btn" data-filter="L1" aria-pressed="false"><i class="dot dot-l1"></i>L1</button>
+        <button type="button" class="filter-btn" data-filter="L2" aria-pressed="false"><i class="dot dot-l2"></i>L2</button>
+        <button type="button" class="filter-btn" data-filter="L3" aria-pressed="false"><i class="dot dot-l3"></i>L3</button>
+      </div>
+    </section>
+
+    <section class="panel-block">
+      <h2 class="panel-title">读数</h2>
+      <dl class="readouts">
+        <div class="readout"><dt>线路名</dt><dd id="read-line">全部线路</dd></div>
+        <div class="readout"><dt>站点数</dt><dd><span id="read-count" class="num">0</span><span id="read-total" class="unit">/ 22 站</span></dd></div>
+        <div class="readout"><dt>合计客流</dt><dd><span id="read-sum" class="num">0</span><span class="unit">千人次/日</span></dd></div>
+        <div class="readout"><dt>最高客流站</dt><dd id="read-top">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel-block">
+      <h2 class="panel-title">图例</h2>
+      <ul class="legend legend-lines">
+        <li><i class="swatch-line swatch-l1"></i><span class="legend-name">L1 垣环线</span><span class="legend-note">环线 · 12 站</span></li>
+        <li><i class="swatch-line swatch-l2"></i><span class="legend-name">L2 砚川线</span><span class="legend-note">穿城 · 8 站</span></li>
+        <li><i class="swatch-line swatch-l3"></i><span class="legend-name">L3 星槎线</span><span class="legend-note">穿城 · 7 站</span></li>
+      </ul>
+      <ul class="legend legend-tiers">
+        <li data-tier="1"><i class="swatch-tier"></i><span class="legend-name">一档</span><span class="legend-note">低于 40</span></li>
+        <li data-tier="2"><i class="swatch-tier"></i><span class="legend-name">二档</span><span class="legend-note">40–69</span></li>
+        <li data-tier="3"><i class="swatch-tier"></i><span class="legend-name">三档</span><span class="legend-note">70–99</span></li>
+        <li data-tier="4"><i class="swatch-tier"></i><span class="legend-name">四档</span><span class="legend-note">100 及以上</span></li>
+      </ul>
+      <p class="legend-foot">客流单位：千人次/日；圆半径 = <span id="legend-k"></span> × √客流</p>
+    </section>
+  </aside>
+</main>
+
+<div id="clock" aria-hidden="true"></div>
+
+<script src="src/stations-data.js"></script>
+<script src="src/lines.js"></script>
+<script src="src/stops.js"></script>
+<script src="src/train.js"></script>
+</body>
+</html>
